@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCQ A4 PDF Generator</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+  <script defer src="js/diagrams.js?v=2"></script>
+  <script defer src="js/app.js?v=2"></script>
+</head>
+<body>
+<header class="topbar">
+  <div><strong>MCQ PDF STUDIO</strong><span>Bulk question paper builder</span></div>
+  <span class="pill">A4 · Digital PDF</span>
+</header>
+<main>
+  <section class="panel setup">
+    <div class="section-head"><div><h1>Create an MCQ PDF</h1><p>Paste questions, choose a fixed A4 grid, preview, then export.</p></div></div>
+    <div class="controls">
+      <label>Document / subject title<input id="docTitle" value="Reasoning Practice Set"></label>
+      <label>Header brand<input id="brand" value="PREPAREKORA.IN"></label>
+      <label>Questions per A4 page
+        <select id="perPage"><option value="6">6 questions · 2 × 3</option><option value="8">8 questions · 2 × 4</option><option value="10" selected>10 questions · 2 × 5</option></select>
+      </label>
+      <label>Answer display
+        <select id="answerMode"><option value="inline">Answer below each question</option><option value="key">Separate answer key pages</option><option value="none">Hide answers</option></select>
+      </label>
+    </div>
+    <label class="bulk-label" for="bulkInput">Bulk MCQ input</label>
+    <textarea id="bulkInput" spellcheck="false">Q1: Which number comes next in the series?
+A: 2
+B: 4
+C: 6
+D: 8
+ANSWER: C
+DIAGRAM: sequence|values=2,4,6,?
+
+---
+
+Q2: Find the value of x in the triangle.
+A: 30°
+B: 45°
+C: 60°
+D: 90°
+ANSWER: C
+DIAGRAM: triangle|labels=A,B,C|angles=60,60,60
+
+---
+
+Q3: Solve the equation: x^2 - 5x + 6 = 0.
+A: 1 and 6
+B: 2 and 3
+C: 3 and 4
+D: 4 and 5
+ANSWER: B</textarea>
+    <div class="hint">Separate questions with a line containing <code>---</code>. Use Q1:, A:–D:, ANSWER:, and optional DIAGRAM:. Math can be wrapped in <code>\(...\)</code> or <code>$$...$$</code>; plain expressions are retained as searchable text.</div>
+    <div class="actions">
+      <button class="secondary" id="loadExample">Load example</button>
+      <button class="primary" id="createBtn">Create preview</button>
+      <button class="primary" id="pdfBtn" disabled>Export compact searchable PDF</button>
+    </div>
+    <div id="status" role="status" class="status">Ready. Your PDF will contain selectable text and vector diagrams, not scanned page images.</div>
+  </section>
+  <section class="panel preview-panel">
+    <div class="preview-head"><div><h2>Page preview</h2><p id="previewMeta">A4 portrait · 10 cells per page</p></div><div class="page-nav"><button id="prevPage" class="secondary" disabled>←</button><span id="pageLabel">Page 1 / 1</span><button id="nextPage" class="secondary" disabled>→</button></div></div>
+    <div class="paper-wrap"><div id="paper" class="paper"><div class="empty">Your A4 preview will appear here.</div></div></div>
+  </section>
+</main>
+<footer>Digital-first PDF · selectable text · vector diagrams · fixed A4 pages</footer>
+</body>
+</html>
